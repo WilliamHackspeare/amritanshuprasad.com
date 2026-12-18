@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>A thousand years · The Price of Passage · Work in progress</title>
+<meta name="description" content="Work in progress. Follow a thousand years of alternate history on a world map and change the decisions that shaped it.">
+<meta property="og:title" content="A thousand years · The Price of Passage · Work in progress">
+<meta property="og:description" content="Work in progress. Follow a thousand years of alternate history on a world map and change the decisions that shaped it.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="atlas-nav.css">
+<link rel="stylesheet" href="earth.css">
+<script defer src="atlas-nav.js"></script>
+<script defer src="countries.js"></script>
+<script defer src="earth-shapes.js"></script>
+<script defer src="annals.js"></script>
+<script defer src="overseas.js"></script>
+<script defer src="polities.js"></script>
+<script defer src="asia-notes.js"></script>
+<script defer src="world-data.js"></script>
+<script defer src="variants.js"></script>
+<script defer src="regional-cuts.js"></script>
+<script defer src="marches.js"></script>
+<script defer src="inland-histories.js"></script>
+<script defer src="western-histories.js"></script>
+<script defer src="ocean-histories.js"></script>
+<script defer src="earth-model.js"></script>
+<script defer src="earth-routes.js"></script>
+<script defer src="earth.js"></script>
+</head>
+<body>
+<noscript><div class="atlas-stage">Work in progress</div></noscript>
+<main>
+<header class="head">
+ <div><p class="kicker"><a href="start.html">← Read the stories</a> &nbsp; · &nbsp; Alternate history</p><h1>Who rules the world in <span id="yearTitle">1025</span>?</h1></div>
+ <div class="tools"><button id="find" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Find a place</button><button id="what" aria-expanded="false" aria-controls="decisions">Change history</button></div>
+</header>
+<section id="decisions" hidden aria-label="Choices">
+ <div class="line"><h2>What if the outcome changed?</h2><button id="reset">Restore the main story</button><button id="done">Done</button></div>
+ <p>Switch any outcome. The consequences appear from its date onwards. To see a choice play out, follow its trail below the map.</p>
+ <div class="decide" id="anchors"></div>
+ <details><summary>Change later decisions about empires, independence, and war</summary><div id="later" class="decide"></div></details>
+</section>
+<div class="timeline">
+ <div class="yearbox"><button id="back" aria-label="Previous world event" title="Previous world event">‹</button><label><input id="year" type="number" aria-label="Year" min="1000" max="2000" value="1025"></label><button id="next" aria-label="Next world event" title="Next world event">›</button></div>
+ <div class="scale"><input aria-label="Year from 1000 to 2000" type="range" min="1000" max="2000" step="1" id="time" value="1025"><div class="ticks"></div></div>
+ <button id="play" aria-label="Play world events">▶ Play</button>
+</div>
+<div id="chapter"></div>
+<div class="stage">
+<section class="chart" aria-label="Map">
+ <div class="maphead">
+  <select id="lens" aria-label="Frame the map"></select>
+  <div class="layers"><button data-layer="power" aria-pressed="true">Rulers</button><button data-layer="routes" aria-pressed="false">Routes</button><button data-layer="change" aria-pressed="false">Changes</button></div>
+ </div>
+ <div class="canvas">
+  <svg id="earth" role="group" aria-label="Political map. Choose a place or use Find a place." tabindex="0" viewBox="0 -18 1080 540">
+   <defs>
+    <pattern id="grid" width="45" height="45" y="27" patternUnits="userSpaceOnUse"><path d="M0 45V0H45" stroke="#87a8a7" opacity=".52" stroke-width=".58" vector-effect="non-scaling-stroke" fill="none"/></pattern>
+    <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V4" stroke="#843f21" stroke-width="1.3"/></pattern>
+    <g id="rose" stroke="#355c60"><circle r="15" fill="none"/><circle r="19" stroke-dasharray=".7 2.28" stroke-width="3" fill="none"/><path d="M0-26 3-3 20 0 3 3 0 22 -3 3 -20 0 -3-3Z" fill="#f6f3dc"/><path d="M0 -26 0 0 3-3Z M0 22 0 0 -3 3Z M-20 0 0 0 -3-3Z M20 0 0 0 3 3Z" fill="#355c60"/></g>
+   </defs>
+   <g id="sheet"><rect x="0" y="-18" width="1080" height="540" fill="url(#grid)"/><path d="M0 252H1080M540 -18V522" stroke="#6d9393" opacity=".55" vector-effect="non-scaling-stroke" stroke-dasharray="5 4" fill="none"/>
+   <g id="terrain"></g><g id="frontiers" pointer-events="none"></g><g id="changed" pointer-events="none"></g><g id="districts"></g><g id="trade"></g><g id="pinLayer" pointer-events="none"></g><g id="labels"></g></g>
+  </svg>
+  <div class="zoom"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="fit" aria-label="Show the whole world" title="Fit world">⛶</button></div>
+  <output id="tip" hidden></output>
+ </div>
+ <div class="legend" id="legend"></div>
+ <div class="mapfoot"><span id="mapHelp">Choose a region to see who governs it.</span><button id="how">How to read this map</button></div>
+</section>
+<aside aria-label="Place history" id="place"></aside>
+</div>
+<section id="flows" hidden></section>
+<section class="paths">
+<div class="line"><h2>Follow a consequence</h2><select id="trail" aria-label="Follow a chain of events"></select></div>
+<p id="trailblurb"></p><div id="chain"></div>
+</section>
+<footer><span>Fictional political geography · Coastlines after Natural Earth</span><a href="guide.html">Read the introduction</a><a id="deeper" href="world.html">Explore the decisions</a><a href="reader.html">Sources &amp; chronicle</a></footer>
+</main>
+<dialog id="search" aria-label="Search places"><div class="line"><h2>Find a place</h2><button data-close aria-label="Close search">×</button></div>
+ <input type="search" id="query" autocomplete="off" placeholder="Try Cebu, Lahore, Sweden, or Suez" aria-label="Search a place, polity, or port">
+ <div id="hits"></div>
+</dialog>
+<dialog id="method"><div class="line"><h2>How to read this map</h2><button data-close aria-label="Close">×</button></div>
+<p>This is a work of alternate history. Start in 1000 for the common background. The Cholas stay in 1025, Prithviraj wins in 1192, and the Song survive in 1279. The decision against a Jin alliance in 1118 sets up the last of these.</p>
+<h3>What a colour means</h3><p>Click a place to see its governing power or local authorities. Coloured areas follow the reach of a court, a military command, or a federation. Boundaries are approximate. Early maps use large river basins, groups of islands, and trade districts. Narrow coloured districts within a larger area show changes of local control. Select one for dates and a separate account. A port on the map can represent a whole coast even where its ruler had no power inland. Within a single authority the lines between districts fade. Colours repeat across distant regions. Pins identify a place within the district. Very small islands are generalised.</p>
+<h3>What changes between dates</h3><p>Enter any year, drag the timeline, or use the arrows to visit the next world event. Each local entry begins on the date shown and holds until the next recorded change. The dates between documented turns are proposed transitions in the story. The atlas does not claim to reconstruct exact borders each year.</p>
+<p>The Routes view shows selected journeys. The Changes view compares a branch with the main story at the same date. Without a branch it compares the current year with an earlier one. A change in rights or credit can leave a frontier intact. The accounts for 2000 include a survey of each state. The comparison ignores changes of wording in that survey.</p>
+<p>Pan with a drag or the arrow keys. Zoom with the controls or + and −. Small islands are also accessible from Find a place. Copy the address to keep a date, place, view, and set of decisions together.</p>
+<a href="reader.html">Historical comparisons and sources →</a></dialog>
+</body></html>

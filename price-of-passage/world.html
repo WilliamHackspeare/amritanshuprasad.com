@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>What if? · The Price of Passage · Work in progress</title>
+<meta name="description" content="Work in progress. Change a turning point and trace its consequences through the rest of the world.">
+<meta property="og:title" content="What if? · The Price of Passage · Work in progress">
+<meta property="og:description" content="Work in progress. Change a turning point and trace its consequences through the rest of the world.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="atlas-nav.css">
+<link rel="stylesheet" href="scenarios.css">
+<script defer src="atlas-nav.js"></script>
+<script defer src="world-data.js"></script>
+<link rel="stylesheet" href="branches.css">
+<script defer src="countries.js"></script>
+<script defer src="divisions.js"></script>
+<script defer src="variants.js"></script>
+<script defer src="locator.js"></script>
+<script defer src="world.js"></script>
+</head>
+<body>
+<noscript><div class="atlas-stage">Work in progress</div></noscript>
+<main class="scenarios">
+<noscript>Enable JavaScript to compare the alternatives, or read <a href="reader.html#atlantic">the main story</a>.</noscript>
+<div class="controls">
+  <label for="question">Explore a question</label>
+  <select id="question"></select>
+  <button id="advanced" aria-expanded="false" aria-controls="panel">Combine choices</button>
+  <button id="undo" disabled>Undo</button>
+  <button id="reset">Reset to main story</button>
+</div>
+<section id="panel" hidden aria-labelledby="advanced-heading">
+  <h2 id="advanced-heading">Build your own version</h2>
+  <p>Tick any changes you want to make to the main story. Choosing a question above starts a fresh comparison.</p>
+  <div id="switches"></div>
+  <div class="date">
+    <label for="years">Follow events through</label>
+    <select id="years">
+      <option>1025</option><option>1192</option><option>1279</option><option>1500</option><option>1571</option><option>1610</option><option>1750</option><option>1850</option><option>1918</option><option selected>2000</option>
+    </select>
+    <button id="done" class="solid">Read this version ↓</button>
+  </div>
+  <p id="feedback" role="status"></p>
+</section>
+
+<section id="answer" tabindex="-1" aria-labelledby="title">
+  <div class="cap" id="where"></div>
+  <h1 id="title"></h1>
+  <div id="opening"></div>
+  <div id="notes"></div>
+</section>
+<section id="change-map" aria-label="Consequences on the map">
+  <div class="where-next">
+    <label for="map-event">Follow the events</label>
+    <select id="map-event"></select>
+    <div class="map-steps"><button id="map-back" aria-label="Previous event">←</button><span id="map-num"></span><button id="map-forward" aria-label="Next event">→</button></div>
+  </div>
+  <div class="spread">
+    <div class="plate-container">
+      <div class="map-compare"><button id="map-original">Main story</button><button id="map-version">Your version</button><button id="map-wide" aria-pressed="false">Zoom out</button></div>
+      <div class="keyline"><span id="key-map"></span><span id="map-scope"></span></div>
+      <svg id="outcome-map" viewBox="0 0 600 315" role="img" aria-label="Map of the selected consequence"></svg>
+      <div id="map-caption"></div>
+    </div>
+    <div class="map-text"><div id="map-copy" aria-live="polite"></div><div id="entry-link"></div></div>
+  </div>
+  <p class="scope"><a id="earth-link" href="earth.html">Explore these choices on the world atlas →</a><a id="world-link" href="states.html">Open the political map in 2000 →</a><a id="asia-link" href="index.html#2000">Asia through time →</a><a href="reader.html#connections">Read the main history →</a></p>
+</section>
+<section id="results" aria-labelledby="results-title">
+  <div class="heading">
+    <h2 id="results-title">What happens next</h2>
+    <span id="count" aria-live="polite"></span>
+  </div>
+  <ol id="events"></ol>
+  <div id="more"></div>
+</section>
+<details id="chron">
+  <summary>Browse all events in this version</summary>
+  <label for="pick">Go to an event</label>
+  <select id="pick"></select>
+  <article id="detail" aria-live="polite"></article>
+</details>
+<details id="sources">
+  <summary>How the alternatives work and historical sources</summary>
+  <p>The first three questions can undo each departure from recorded history. Later outcomes are choices for this fiction, even when the opening event follows the historical record. A restored Mughal conquest, for example, does not guarantee a British Raj.</p>
+  <p>Each event depends on earlier decisions. Some need several conditions. A change at Manila can alter who finances Pacific ships without deciding who wins at Tarain. The twelve switches allow 4,096 combinations. They have no assigned probabilities.</p>
+  <p>Use the arrows to follow the effects and compare the same place in both versions. The coloured political map shows the settlement in 2000. Earlier cutoffs use a locator without modern borders. The five Asian maps show the political position in their own years. Dashed lines connect events to earlier decisions. The dots mark places mentioned in the account. Some agreements change who collects fees or who gets passage while leaving the border in place.</p>
+  <p>Only the consequences traced in the story change. A border that stays put may simply be outside its scope. The address records your choices. The chronicle and opening overview always tell the main history.</p>
+  <p>For the original campaigns, see <a href="reader.html#connections">the chapter on invasions and trade</a>, <a href="https://afe.easia.columbia.edu/songdynasty-module/outside-rivals.html">Columbia on the Song</a>, and <a href="https://blogs.loc.gov/international-collections/2021/10/negotiating-empire-part-i-from-magellan-to-the-founding-of-manila-16th-18th-centuries/">the Library of Congress on Spain and Manila</a>.</p>
+<h3>Historical comparisons</h3>
+<ul>
+<li><a href="https://www.metmuseum.org/essays/the-manila-galleon-trade-1565-1815">The Met on the Manila galleons</a> and <a href="https://whc.unesco.org/en/list/420">UNESCO on Potosí</a> ground the silver trade and its labour requirements.</li>
+<li><a href="https://legacy-aws.slavevoyages.org/blog/all-intro-maps">SlaveVoyages on forced crossings and plantation economies</a> and <a href="https://whc.unesco.org/en/list/144">UNESCO on Kilwa and Songo Mnara</a> describe different African trading systems.</li>
+<li><a href="https://parks.canada.ca/lhn-nhs/mb/forks/culture/histoire-history/period">Parks Canada on inland provisioning</a> and <a href="https://nzhistory.govt.nz/page/overview-1">NZ History on Māori trade with visiting ships</a> help locate local bargaining power.</li>
+<li><a href="https://www.worldhistory.org/article/2078/trade-goods-of-the-east-india-company/">East India Company textiles</a> and <a href="https://ora.ox.ac.uk/objects/uuid%3A0309080f-acc1-4c4e-81d3-b74b0ef63d42/files/s6969z1976#page=16">work on wages, coal and British growth</a> inform the industrial alternatives.</li>
+<li><a href="https://www.loc.gov/collections/meeting-of-frontiers/articles-and-essays/development/trans-siberian-railroad/">Library of Congress on the Trans-Siberian Railway</a> illustrates the competing strategic and fiscal pressures.</li>
+</ul>
+</details>
+</main>
+</body>
+</html>

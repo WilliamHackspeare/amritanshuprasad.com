@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>The Price of Passage · A different world in six maps · Work in progress</title>
+<meta name="description" content="Work in progress. Explore six stories on the map of a world shaped by a different Asian history.">
+<meta property="og:title" content="The Price of Passage · A different world in six maps · Work in progress">
+<meta property="og:description" content="Work in progress. Explore six stories on the map of a world shaped by a different Asian history.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="atlas-nav.css">
+<link rel="stylesheet" href="start.css">
+<script defer src="atlas-nav.js"></script>
+<script defer src="countries.js"></script>
+<script defer src="earth-shapes.js"></script>
+<script defer src="annals.js"></script>
+<script defer src="overseas.js"></script>
+<script defer src="polities.js"></script>
+<script defer src="asia-notes.js"></script>
+<script defer src="world-data.js"></script>
+<script defer src="variants.js"></script>
+<script defer src="regional-cuts.js"></script>
+<script defer src="marches.js"></script>
+<script defer src="inland-histories.js"></script>
+<script defer src="western-histories.js"></script>
+<script defer src="ocean-histories.js"></script>
+<script defer src="earth-model.js"></script>
+<script defer src="reference-map.js"></script>
+<script defer src="stories.js"></script>
+<script defer src="start.js"></script>
+</head>
+<body>
+<noscript><div class="atlas-stage">Work in progress</div></noscript>
+<main>
+<nav class="selector" aria-label="Choose a story"><span>Six histories</span><div id="regions"></div></nav>
+<section id="spread">
+ <div id="story">
+   <p class="eyebrow" id="type"></p>
+   <h1 id="headline"></h1>
+   <p class="lede" id="lead"></p>
+   <p id="consequence"></p>
+   <div class="moves"><button id="prev" aria-label="Previous chapter">←</button><button id="forward"></button></div>
+ </div>
+ <figure>
+   <div class="options"><div id="switch"><button data-view="here">Alternate history</button><button data-view="real">Real history</button><button data-view="other">Change a decision</button></div></div>
+   <div id="scene">
+    <svg id="drawing" role="img" aria-label="Political map">
+     <defs><pattern id="mesh" width="15" height="15" x="0" y="12" patternUnits="userSpaceOnUse"><path d="M15 0H0V15" fill="none" stroke="#729a98" stroke-width=".14" opacity=".55"/></pattern>
+     <clipPath id="cut"><rect id="framebox"/></clipPath></defs>
+     <g clip-path="url(#cut)">
+      <rect x="0" y="-18" width="1080" height="540" fill="url(#mesh)"/>
+      <g id="terrain"></g><g id="lines"></g><g id="names"></g>
+     </g>
+    </svg>
+    <output id="stamp"></output>
+    <svg class="rose" viewBox="-26 -30 52 60" aria-hidden="true"><circle r="17" fill="none" stroke="currentColor"/><circle r="21" fill="none" stroke-dasharray=".6 3.53" stroke-width="3.5" stroke="currentColor"/><path d="M0-26 4-4 21 0 4 4 0 25-4 4-21 0-4-4Z" stroke="currentColor" fill="#f7eccf"/><path d="M0-26 0 0-4-4Z M0 25 0 0 4 4Z M-21 0 0 0 -4 4Z M21 0 0 0 4-4Z" fill="currentColor"/></svg>
+   </div>
+   <figcaption><div id="legend"></div><div class="maplink"><span id="hint">Choose a place on the map</span><a id="open" href="earth.html">Full atlas ↗</a></div></figcaption>
+ </figure>
+ <nav class="turns" aria-label="Chapters in this story"><div><b id="routeheading">How it happened</b><span>Pick a year</span></div><div id="strip"></div></nav>
+</section>
+<div class="behind"><details><summary>What’s real here?</summary><p id="history"></p><div id="evidence"></div><p>The coloured areas indicate broad political control. The maps simplify contested frontiers and smaller states. Claims and occupation sometimes extend beyond a government’s practical reach. The scenes, decisions and their consequences in this alternate history are imagined.</p></details><button id="another"></button></div>
+<section class="premise">
+ <p class="eyebrow">The premise</p><h2>Three things went differently in Asia.</h2>
+ <p>Everything else is a question. Could these victories last? How far would their consequences travel? The six stories follow one possible world to the year 2000.</p>
+ <div class="beginnings">
+ <a href="#india/1"><time>1025</time><h3>A fleet stays in Sumatra</h3><p>In our history, Rajendra Chola sent an expedition across the Bay of Bengal. Here his Tamil kingdom leaves governors behind. It must now defend both shores.</p><b>Follow the fleet →</b></a>
+ <a href="#delhi/1"><time>1192</time><h3>Delhi stays in the alliance</h3><p>Prithviraj lost the second battle of Tarain to Muhammad of Ghor. Here he wins. His enemies still control Lahore. Can he persuade them to defend the frontier with him?</p><b>Meet the rivals →</b></a>
+ <a href="#korea/1"><time>1279</time><h3>The Song survive the Mongols</h3><p>In 1118 a Chinese emperor turns down an alliance. His successors have time to strengthen the river defences. When the Mongols come, the last fleet gets through.</p><b>Go to the siege →</b></a>
+ </div>
+</section>
+<section class="questions"><div><p class="eyebrow">Elsewhere</p><h2>Choose another story</h2></div><div id="directory"></div></section>
+<footer><span>A work of alternate history by Amritanshu Prasad · Coastlines after Natural Earth</span><a href="guide.html">The train at Bhamo ↗</a><a href="reader.html">Chronicle and sources ↗</a></footer>
+</main></body></html>

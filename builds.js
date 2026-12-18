@@ -1,5 +1,13 @@
 window.builds = [
   {
+    "title": "The Price of Passage",
+    "date": "2026-12-18",
+    "blurb": "What if the Cholas had stayed in Sumatra, Prithviraj had won at Tarain, and the Song had survived the Mongols? A thousand years of alternate history, from the Bay of Bengal to the rest of the world.",
+    "kind": "Alternate history · Work in progress",
+    "image": "build-previews/price-of-passage.webp",
+    "url": "https://amritanshuprasad.com/price-of-passage/"
+  },
+  {
     "title": "My 9 Maker",
     "date": "2026-10-07",
     "blurb": "I didn’t like the layouts people were using for “Nine books that made me who I am”, so I made my own. It works for albums, games, films, and TV shows too.",
@@ -10,9 +18,9 @@ window.builds = [
     "repo": "https://github.com/WilliamHackspeare/my9"
   },
   {
-    "title": "Two Iberias, 1094",
+    "title": "Two Iberias, 1081–1094",
     "date": "2026-09-27",
-    "blurb": "I mapped Iberia on 15 June 1094 twice. Once as it was, and once after 94 turns of Nuño Sempere’s El Cid wargame. Drag the slider to compare.",
+    "blurb": "I played 94 turns of Nuño Sempere’s El Cid wargame. Here’s how my campaign played out, alongside what actually happened. Pick a city and follow it from Rodrigo’s exile to June 1094.",
     "kind": "Wargame",
     "image": "build-previews/el-cid-playthrough.webp",
     "url": "https://williamhackspeare.github.io/el-cid-playthrough/",

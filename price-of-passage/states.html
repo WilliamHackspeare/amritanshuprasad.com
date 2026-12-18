@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>The world in 2000 · The Price of Passage · Work in progress</title>
+<meta name="description" content="Work in progress. Explore the governments, borders, and disputed territories of an alternate world in 2000.">
+<meta property="og:title" content="The world in 2000 · The Price of Passage · Work in progress">
+<meta property="og:description" content="Work in progress. Explore the governments, borders, and disputed territories of an alternate world in 2000.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="world.css">
+<link rel="stylesheet" href="states.css">
+<link rel="stylesheet" href="atlas-nav.css">
+<link rel="stylesheet" href="branches.css">
+<script src="atlas-nav.js" defer></script>
+<script src="countries.js" defer></script>
+<script src="divisions.js" defer></script>
+<script src="world-data.js" defer></script>
+<script src="variants.js" defer></script>
+<script src="asia-notes.js" defer></script>
+<script src="polities.js" defer></script>
+<script src="states.js" defer></script>
+</head>
+<body>
+<noscript><div class="atlas-stage">Work in progress</div></noscript>
+<div class="introduction">
+ <div><div class="cap">Main story · Political map</div><h1>The world in 2000</h1></div>
+ <p>Two federations divide much of the Indian subcontinent. Korea and Mongolia belong to the Chinese Union. Across the Atlantic, a separate fight over land keeps the United States on the east coast.</p>
+</div>
+<main>
+<section class="work" aria-label="Political map of the main story">
+ <div id="views" role="group" aria-label="Explore a region"></div>
+ <div id="comparison" hidden>
+  <span class="cap">Compare borders</span>
+  <button id="baseline" aria-pressed="false">Main story</button>
+  <button id="alternative" aria-pressed="true">Your choices</button>
+ </div>
+ <div id="space">
+  <svg id="map" role="group" aria-label="Fictional world map in 2000. Select a place on the map or use the place menu. Arrow keys pan, plus and minus zoom, and Home returns to the world." viewBox="0 0 1080 429" tabindex="0">
+   <defs>
+    <pattern id="grid" width="90" height="90" patternUnits="userSpaceOnUse" y="-18"><path d="M90 0H0V90" fill="none" stroke="#9abbb2" stroke-width=".9"/></pattern>
+    <pattern id="diagonal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)"><path stroke="#504527" stroke-width="1.4" opacity=".6" d="M0 0v6"/></pattern>
+   </defs>
+   <rect x="-1080" width="3240" height="429" fill="url(#grid)"/>
+   <g id="shapes"></g><g id="shading"></g><g id="wrap" transform="translate(1080 0)"></g>
+   <g id="partitions"></g><g id="point"></g><g id="words"></g><g id="rights"></g>
+  </svg>
+  <div id="tools"><button id="plus" aria-label="Zoom in" title="Zoom in">+</button><button id="minus" aria-label="Zoom out" title="Zoom out">−</button><button id="home" aria-label="World view" title="World view">World</button></div>
+ </div>
+ <div class="caption">
+  <span><i></i>One political unit</span>
+  <span><i class="group"></i>Several governments</span>
+  <span class="branch-key" hidden><i class="transfer"></i>Changed control</span>
+  <span class="branch-key" hidden><i class="customs"></i>Customs district</span>
+  <span class="branch-key" hidden><i class="concession"></i>Special rights</span>
+  <span id="hover">Select a place or drag to pan</span>
+ </div>
+ <div id="related"></div>
+ <div id="turns">
+  <h3>Two earlier turning points</h3>
+  <div>
+   <p><a href="#nw_india">Northern India</a> · Turkic armies already held Lahore before the second battle of Tarain. The battle decided who could pay cavalry from Delhi’s taxes.</p>
+   <a href="reader.html#connections-1">Which invasions still happen?</a>
+   <a href="world.html#2000/north/111111111011">What if the Ghurids took Delhi in 1192?</a>
+  </div>
+  <div>
+   <p><a href="#philippines">The Philippines</a> · Spain held Cebu. Manila kept its customs house and let Mexican silver merchants trade at a licensed anchorage.</p>
+   <a href="reader.html#connections-4">How Manila held out</a>
+   <a href="world.html#2000/manila/111111111110">What if Spain took Manila in 1571?</a>
+  </div>
+ </div>
+ <div class="reading">
+  <p>Colours separate neighbours. A single colour can include self-governing republics. Stripes group several governments whose individual borders the map leaves out.</p>
+  <p>Outside Asia, the borders are sketches. Some follow present-day administrative lines. Small islands and internal boundaries are simplified.</p>
+ </div>
+</section>
+<aside aria-label="Guide to the map">
+ <div class="lookup"><label for="pick" class="sr">Find a state or region</label><select id="pick"><option value="">Find a state or region…</option></select></div>
+ <div id="place-nav" hidden><button id="back"></button><button id="prev" aria-label="Previous place in this region">←</button><button id="next" aria-label="Next place in this region">→</button></div>
+ <article id="detail" aria-live="polite"></article>
+</aside>
+</main>
+<footer>Land outlines from <a href="https://www.naturalearthdata.com/">Natural Earth</a>. <a href="world.html">Explore other outcomes</a></footer>
+</body></html>
