@@ -1,0 +1,32 @@
+[data-page="feedback"] .chapter-title {padding-block:clamp(1.65rem,3vw,2.75rem)}
+[data-page="feedback"] .chapter-title .engraving {max-height:10.75rem}
+[data-page="feedback"] .chapter-content {min-height:0;padding-bottom:clamp(2rem,5vw,4rem)}
+.feedback-letter {max-width:49rem;margin:clamp(1.65rem,3.8vw,3rem) auto 0}
+.feedback-letter fieldset {padding:0;border:0;margin:0;min-width:0}
+.feedback-letter label {display:block;font:480 1.22rem/1.3 var(--serif);letter-spacing:-.02em}
+.feedback-letter label span,.feedback-letter small {font:400 .9rem/1.4 var(--sans);color:var(--muted);letter-spacing:0}
+.feedback-letter input,.feedback-letter textarea {display:block;width:100%;max-width:100%;border:1px solid #797e6d;border-radius:.2rem;background:#fffef9;color:var(--ink);font:400 1.05rem/1.5 var(--sans);padding:.68rem .82rem;margin:.47rem 0 0}
+.feedback-letter textarea {resize:vertical;min-height:8rem;height:clamp(9.4rem,19vh,14rem);font-family:var(--serif);line-height:1.55}
+.feedback-letter :is(input,textarea):focus {outline:2px solid var(--olive);outline-offset:2px}
+.feedback-letter .feedback-fields {display:grid;grid-template-columns:1fr 1fr;gap:1.45rem;margin:1.4rem 0}
+.feedback-fields label {min-width:0}
+.feedback-bottom {display:flex;align-items:center;gap:1rem 2rem;justify-content:space-between;padding-top:1.25rem;border-top:1px solid var(--rule)}
+.feedback-bottom small {max-width:42ch;display:block}
+.feedback-letter button {padding:.88rem 1.32rem;min-height:3rem;border:1px solid transparent;border-radius:.2rem;background:#253f2e;color:var(--paper);font:600 1rem/1.35 var(--sans);white-space:nowrap}
+.feedback-letter button:hover {color:#ffdf97;background:#162f22}
+.feedback-letter button:disabled {opacity:.7;cursor:wait}
+.feedback-letter button span {margin-left:.62rem;color:#f7cf7d}
+.feedback-letter .feedback-error:not(:empty) {margin:1rem 0 0;font:500 1.04rem/1.45 var(--sans);color:#842f18;border-left:.2rem solid #ad5923;padding-left:.85rem}
+.feedback-letter .feedback-sent {padding-block:1.5rem 4rem}
+.feedback-sent h2 {font:480 clamp(1.8rem,4vw,2.8rem)/1.2 var(--serif);letter-spacing:-.04em;outline:none}
+.feedback-sent p {margin:1rem 0 1.8rem}
+.feedback-sent a {margin-left:1.25rem;font:500 1rem var(--sans)}
+@media(max-width:590px){
+ .feedback-letter .feedback-fields {grid-template-columns:1fr;gap:1rem;margin-block:1rem 1.25rem}
+ .feedback-bottom {align-items:stretch;flex-direction:column;gap:.85rem;padding-top:.9rem}
+ .feedback-letter label {font-size:1.11rem}
+ .feedback-letter input {padding:.54rem .65rem}
+ .feedback-letter textarea {height:8.5rem}
+ .feedback-letter .feedback-sent button {display:block;margin-bottom:1.1rem}
+ .feedback-sent a {margin:0}
+}
