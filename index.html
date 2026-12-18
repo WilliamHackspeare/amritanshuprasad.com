@@ -1,135 +1,331 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Amritanshu Prasad</title>
-<meta name="description" content="Amritanshu Prasad works on mitigating global catastrophic risks, primarily from AI and nuclear weapons.">
-<meta property="og:title" content="Amritanshu Prasad">
-<meta property="og:description" content="Mitigating global catastrophic risks, primarily from AI and nuclear weapons.">
-<meta property="og:type" content="profile">
-<meta property="og:image" content="https://amritanshuprasad.com/me.jpg">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:site" content="@Will_Hackspeare">
-<meta name="theme-color" content="#434b1c">
-<style>
-  /* Same system as the business card: paper, black hairline grid, gold square, olive. */
-  :root {
-    --paper: #fbfaf6; --ink: #111111; --muted: #55554c; --line: #111111;
-    --gold: #c79a3a; --gold-lt: #d9b25c; --olive: #4f5a23; --olive-dk: #434b1c;
-    --sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
-    --serif: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif;
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.65 var(--serif); }
-  a { color: inherit; text-decoration: underline; text-decoration-color: var(--gold);
-      text-decoration-thickness: 2px; text-underline-offset: 3px; }
-  a:hover { color: var(--olive); text-decoration-color: var(--olive); }
-
-  .frame { max-width: 62rem; margin: 2.2rem auto 0; border-top: 1px solid var(--line);
-           display: grid; grid-template-columns: 1fr; grid-template-areas: "photo" "head" "side" "main"; }
-  .photo { grid-area: photo; padding: 1.6rem 1.4rem 0; }
-  .photo img { display: block; width: 112px; height: 112px; object-fit: cover; }
-  .head { grid-area: head; padding: 1.2rem 1.4rem 1.6rem; border-bottom: 1px solid var(--line); }
-  .area { font: 700 0.8rem/1 var(--sans); letter-spacing: 0.18em; text-transform: uppercase;
-          color: var(--olive); display: flex; align-items: center; gap: 0.7rem; margin: 0 0 0.9rem; }
-  .area::before { content: ""; width: 0.8rem; height: 0.8rem; background: var(--gold); flex: none; }
-  h1 { font: 700 2.7rem/1.05 Georgia, var(--serif); letter-spacing: -0.02em; margin: 0; }
-  .url { font: 600 0.9rem/1 var(--sans); letter-spacing: 0.04em; margin: 0.9rem 0 0; color: var(--muted); }
-
-  nav.side { grid-area: side; border-bottom: 1px solid var(--line); padding: 1rem 1.4rem; }
-  nav.side ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; }
-  nav.side a { display: inline-flex; align-items: center; gap: 0.55rem; text-decoration: none;
-               font: 600 0.88rem/1.2 var(--sans); color: var(--ink); }
-  nav.side a:hover { color: var(--olive); }
-  nav.side svg { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--gold);
-                 stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  nav.side small { display: block; font-weight: 400; font-size: 0.76rem; color: var(--muted); }
-
-  main { grid-area: main; padding: 1.8rem 1.4rem 0; min-width: 0; }
-  p { margin: 0 0 1.05rem; }
-
-  .now { background: var(--olive-dk); color: var(--paper); padding: 1.1rem 1.3rem; margin: 0 0 2.2rem; font-size: 1rem; }
-  .now strong { display: flex; align-items: center; gap: 0.6rem; font: 700 0.76rem/1 var(--sans);
-                letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-lt); margin-bottom: 0.6rem; }
-  .now strong::before { content: ""; width: 0.6rem; height: 0.6rem; background: var(--gold); }
-  .now a { text-decoration-color: var(--gold-lt); }
-  .now a:hover { color: var(--gold-lt); }
-
-  h2 { font: 700 0.8rem/1 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; color: var(--olive);
-       margin: 2.6rem 0 1.2rem; padding-top: 1.2rem; border-top: 1px solid var(--line);
-       display: flex; align-items: center; gap: 0.7rem; }
-  h2::before { content: ""; width: 0.6rem; height: 0.6rem; background: var(--gold); }
-  ul.works { list-style: none; margin: 0; padding: 0; }
-  ul.works li { padding: 0 0 1rem 1.1rem; margin: 0 0 1rem; border-left: 2px solid var(--olive); }
-  .t { font-weight: 700; }
-  .v { display: block; color: var(--muted); font: 400 0.86rem/1.5 var(--sans); margin-top: 0.2rem; }
-
-  footer { background: var(--olive-dk); color: var(--gold-lt); font: 600 0.8rem/1.4 var(--sans); letter-spacing: 0.06em;
-           margin-top: 3rem; padding: 1.4rem; }
-  footer .in { max-width: 62rem; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
-
-  @media (min-width: 60rem) {
-    .frame { grid-template-columns: 13rem 1fr; grid-template-areas: "photo head" "side main"; margin-top: 3rem; }
-    .photo { padding: 1.6rem 1.6rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .photo img { width: 100%; height: auto; aspect-ratio: 1; }
-    .head { padding: 1.6rem 2.4rem; display: flex; flex-direction: column; justify-content: flex-end; }
-    h1 { font-size: 3.4rem; }
-    nav.side { border-bottom: 0; border-right: 1px solid var(--line); padding: 1.8rem 1.6rem; }
-    nav.side ul { position: sticky; top: 1.8rem; flex-direction: column; gap: 1.1rem; }
-    main { padding: 2.2rem 2.4rem 0; }
-  }
-</style>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file:; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amritanshu Prasad</title>
+  <meta name="description" content="I work on mitigating global catastrophic risks, primarily from AI and nuclear weapons. Research, essays, poetry, and photographs by Amritanshu Prasad.">
+  <meta name="theme-color" content="#192e25">
+  <link rel="canonical" href="https://amritanshuprasad.com/">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://amritanshuprasad.com/">
+  <meta property="og:title" content="Amritanshu Prasad">
+  <meta property="og:description" content="Research on AI and nuclear risk, essays, poetry, and photographs.">
+  <meta property="og:image" content="https://amritanshuprasad.com/me.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Amritanshu Prasad">
+  <meta name="twitter:description" content="Research on AI and nuclear risk, essays, poetry, and photographs.">
+  <meta name="twitter:image" content="https://amritanshuprasad.com/me.jpg">
+  <meta name="twitter:site" content="@Will_Hackspeare">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="collections.css">
+  <link rel="stylesheet" href="library/books.css">
+  <noscript><style>.open-index,.masthead button,.explore,.view-result{display:none}.scene button{pointer-events:none}.objects{padding-bottom:.3rem}</style></noscript>
+  <link rel="stylesheet" href="edition.css">
+  <link rel="stylesheet" href="pages.css">
+  <script defer src="writings.js"></script>
+  <script defer src="builds.js"></script>
+  <script defer src="career.js"></script>
+  <script defer src="edition.js"></script>
+  <script defer src="listening.js"></script>
+  <script defer src="library/books.js"></script>
+  <script defer src="study.js"></script>
+  <script defer src="album.js"></script>
+  <script defer src="photos.js"></script>
+  <script defer src="lists.js"></script>
+  <script defer src="collections.js"></script>
+  <script defer src="pages.js"></script>
 </head>
-<body>
-<div class="frame">
-  <div class="photo"><img src="me.jpg" width="480" height="480" alt="Amritanshu Prasad"></div>
-
-  <header class="head">
-    <p class="area">AI &amp; nuclear risk</p>
-    <h1>Amritanshu Prasad</h1>
-    <p class="url">amritanshuprasad.com</p>
+<body id="top" data-page="index">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap masthead">
+    <a href="index.html" class="name"><img src="small/me.webp" width="48" height="48" alt="">Amritanshu Prasad</a>
+    <nav aria-label="Main">
+      <a href="work.html">Experience</a>
+      <a href="writing.html">Writing</a>
+      <a href="projects.html">Projects</a>
+      <a href="photographs.html">Photos</a>
+      <a href="collections.html">Collections</a>
+    </nav>
+    <button class="open-index" data-room="index" aria-keyshortcuts="Control+k Meta+k"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Index <kbd>Ctrl K</kbd></button>
   </header>
 
-  <nav class="side" aria-label="Links">
-    <ul>
-      <li><a href="https://www.thenextfrontier.blog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>The Next Frontier<small>essays</small></span></a></li>
-      <li><a href="https://williamhackspeare.substack.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg><span>On Borrowed Time<small>poems</small></span></a></li>
-      <li><a href="https://x.com/Will_Hackspeare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg><span>Twitter<small>@Will_Hackspeare</small></span></a></li>
-      <li><a href="https://www.linkedin.com/in/amritanshuprasad/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span>LinkedIn</span></a></li>
-      <li><a href="https://github.com/WilliamHackspeare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg><span>GitHub</span></a></li>
-      <li><a href="mailto:amritanshuprasad2001@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>Email</span></a></li>
-    </ul>
-  </nav>
+  <main id="main">
+    <div class="wall">
+    <div class="wrap hero">
+      <div class="intro">
+        <h1>Hi, I’m Amritanshu,<br> or <em>Amrit<svg aria-hidden="true" viewBox="0 0 195 16" preserveAspectRatio="none"><path d="M2 12Q90 -6 191 6Q197 7 190 9Q83 2 6 15Z"/></svg></em>.</h1>
+        <p>I work on mitigating global catastrophic risks, primarily from AI and nuclear weapons.</p>
+        <p>I evaluate and red-team frontier AI models. I also work on how governments can verify AI agreements, what they can learn from nuclear arms control, and how AI might change nuclear verification itself.</p>
+        <nav class="social" aria-label="Contact and profiles">
+          <a href="mailto:amritanshuprasad2001@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>Email</span></a>
+          <a href="https://scholar.google.com/citations?user=SJ87kGQAAAAJ" aria-label="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5zM6 11v6q6 5 12 0v-6m4-2v7"/></svg>Scholar</a>
+          <a href="https://github.com/WilliamHackspeare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg><span>GitHub</span></a>
+          <a href="https://www.linkedin.com/in/amritanshuprasad/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span>LinkedIn</span></a>
+          <a href="https://x.com/Will_Hackspeare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg><span>Twitter</span></a>
+        </nav>
+      </div>
 
-  <main>
-    <aside class="now" aria-label="This week">
-      <strong>At NeurIPS in Paris this week</strong>
-      Presenting <a href="https://arxiv.org/abs/2603.01608">Evaluating and Understanding Scheming Propensity in LLM Agents</a> at poster #P214, Paris Poster Session 1, Wednesday 9 December, 11:00-13:00. Message me if you want to meet.
-    </aside>
 
-    <section aria-label="About">
-      <p>Hi, I'm Amritanshu, or Amrit. I work on mitigating global catastrophic risks, primarily from AI and nuclear weapons. On AI, I evaluate and red-team frontier models, and work on verifying AI agreements and on how governments report and respond to AI incidents. On the nuclear side, I work on how advanced AI changes verification and arms control. To a large extent, the role I play is one of bridging separate worlds: making AI, its capabilities, and its risks visible to people working on nuclear risk, international relations, and arms control, and bringing insights from the history of arms control agreements and negotiations into the conversations on governing AI. Even where there is no clear mitigation, I prefer to be able to quantify risks: I would rather know how likely a scenario actually is than carry a vague sense of some risks existing and speculate. A lot of the job, in practice, is grading claims: which capabilities are real, which scenarios are technically possible, and which talking points do not survive contact with the engineering.</p>
-      <p>Right now I am a member of the working group on international AI governance at Uppsala University's Alva Myrdal Centre for Nuclear Disarmament and a research collaborator at the Oxford Martin AI Governance Initiative. I also contribute to evaluation work at Equistamp, mentored two SPAR projects in Fall 2026, and have facilitated BlueDot Impact courses since 2023. Before this I was a fellow at Pivotal Research, working on coordinated vulnerability disclosure for AI with Robert Trager; co-authored a paper on scheming propensity in LLM agents at LASR Labs under the supervision of David Lindner, now at NeurIPS 2026; built evaluations for UK AISI's ControlArena through Equistamp; and worked on METR's HCAST benchmark.</p>
-      <p>Most of my hobbies eventually turn into something I build: a Blood on the Clocktower grimoire, alternate-history maps, recipes, photographs, poems, and fiction. I have published poems under the pen name William Hackspeare since 2018, I write essays at <a href="https://www.thenextfrontier.blog">The Next Frontier</a>, and I cannot stop a book once I have started it, which is less a virtue than a compulsion. When I can, I travel by train. I have taken the <a href="https://www.givingwhatwecan.org">Giving What We Can</a> pledge: at least 10% of my income goes to effective charities.</p>
+      <section class="objects" aria-label="Explore the study">
+        <div class="scene">
+          <div class="ledge" aria-hidden="true"></div>
+          <button class="framed" data-room="painting" aria-label="Look at The Ambassadors from another angle">
+            <span class="moulding"><span class="slip"><img sizes="(max-width:560px) 212px, 600px" srcset="small/ambassadors-compact.webp 448w, small/ambassadors.webp 704w" src="small/ambassadors-compact.webp" alt="The Ambassadors, Hans Holbein the Younger, 1533" width="800" height="789" fetchpriority="high"></span></span>
+          </button>
+          <div class="volumes" role="group" aria-label="From my library">
+            <button class="spine" data-room="library" data-item="The Metamorphosis of Prime Intellect" aria-label="Read my notes on The Metamorphosis of Prime Intellect"><span>Prime Intellect</span><i>✣</i></button>
+            <button class="spine" data-room="library" data-item="Boots" aria-label="Read my notes on Boots"><span>Boots</span><i>Kipling</i></button>
+            <button class="spine" data-room="library" data-item="The Trigger" aria-label="Read my notes on The Trigger"><span>The Trigger</span><i>✦</i></button>
+            <button class="spine" data-room="library" data-item="The War in the Air" aria-label="Read my notes on The War in the Air"><span>H. G. Wells</span><i>✤</i></button>
+            <button class="spine" data-room="library" data-item="Secrets in Global Governance" aria-label="Read my notes on Secrets in Global Governance"><span>Secrets</span><i>✧</i></button>
+          </div>
+          <button class="stub" data-room="cabinet" data-item="films" aria-label="Cinema, my Letterboxd favourites"><span>CINEMA</span><small>★ ADMIT ONE ★</small></button>
+          <a id="photographs" class="front" href="photos/hooghly_sunrise.jpg" data-browse aria-label="Browse photographs">
+            <img id="cover" src="small/hooghly_sunrise.webp" alt="Fishing boats on the Hooghly at sunrise" width="1080" height="1080">
+            <span id="label">Hooghly at sunrise</span>
+          </a>
+          <button class="world" data-room="atlas" aria-label="Find my photographs on the globe">
+            <span class="base"></span><span class="meridian"></span><span class="axis"></span>
+            <img id="orb" alt="" sizes="(max-width:560px) 98px, 255px" srcset="small/cover-compact.webp 200w, small/cover.webp 350w" src="small/cover-compact.webp" width="456" height="456">
+          </button>
+        </div>
+        <div class="explore">
+          <span>Explore</span>
+          <button data-room="painting">Painting</button>
+          <button data-room="library">Library</button>
+          <button data-room="cabinet" data-item="films">Cinema</button>
+          <button data-browse>Photos</button>
+          <button data-room="atlas">Globe</button>
+        </div>
+      </section>
+    </div>
+    </div>
+    <div class="wrap content">
+      <noscript><p>See <a href="art/ambassadors.jpg">The Ambassadors</a> and <a href="photos/hooghly_sunrise.jpg">the Hooghly at sunrise</a>. Enable JavaScript to explore the rest of the study.</p></noscript>
+    <div class="columns">
+      <section id="research">
+        <h2>Research</h2>
+        <ul class="entries">
+          <li>
+            <span class="kind">NeurIPS 2026 · Main track</span>
+            <a class="title" href="https://arxiv.org/abs/2603.01608">Evaluating and Understanding Scheming Propensity in LLM Agents</a>
+            <p>With Mia Hopman, Jannes Elstner, Maria Avramidou, and David Lindner</p>
+            <button class="more view-result" data-room="result-study"><svg width="16" height="15" aria-hidden="true" viewBox="0 0 16 15"><path stroke="currentColor" stroke-width="3" d="M2 15V8m6 7V1m6 14V5"/></svg>Explore a result</button>
+          </li>
+          <li>
+            <span class="kind">Routledge · Open access</span>
+            <a class="title" href="https://doi.org/10.4324/9781003731887-11">Opportunities and Risks from Advanced AI in Nuclear Verification</a>
+            <p>With Sophia Hatz, in <cite>Verification in Nuclear Disarmament and Non-Proliferation</cite></p>
+          </li>
+          <li>
+            <span class="kind">In preparation</span>
+            <span class="title">Adequate Enough, Feasible Enough: AI-assisted Design for Fissile Material Control</span>
+            <p>With Giacomo Cassano</p>
+          </li>
+        </ul>
+        <a class="more chapter-link" href="work.html">Research &amp; experience →</a>
+      </section>
+
+      <section id="writing">
+        <h2>Writing</h2>
+        <ul class="entries">
+          <li>
+            <span class="kind">Essay · December 2026</span>
+            <a class="title" href="https://www.thenextfrontier.blog/p/the-three-year-pause">The Three-Year Pause</a>
+            <p>At the end of a pause in frontier AI development, how would we know whether we’d made enough progress?</p>
+          </li>
+          <li>
+            <span class="kind">Essays · May 2026</span>
+            <a class="title illustrated" href="https://www.thenextfrontier.blog/p/the-second-oldest-profession"><img sizes="(max-width:560px) 212px, 600px" srcset="small/ambassadors-compact.webp 448w, small/ambassadors.webp 704w" src="small/ambassadors-compact.webp" alt="The Ambassadors, Hans Holbein the Younger, 1533">The Second Oldest Profession</a>
+            <a class="title illustrated" href="https://www.thenextfrontier.blog/p/books-to-burn"><img src="small/belshazzar.webp" loading="lazy" alt="Belshazzar’s Feast, Rembrandt, c. 1636–38">Books to Burn</a>
+          </li>
+          <li>
+            <span class="kind">Poetry · William Hackspeare</span>
+            <details>
+              <summary class="title">Ink</summary>
+              <figure class="winter"><img src="art/friedrich_winter.jpg" width="1400" height="1007" alt="A figure in snow beneath fir trees, with distant church spires" loading="lazy"><figcaption>Caspar David Friedrich, <cite>Winter Landscape</cite>, 1811</figcaption></figure>
+              <div class="poem">All that I have left is ink.
+It wells in my eyes as grief
+and flows out my wounds
+that never close.
+
+Is pain the only memory I deserve,
+of warmth I only borrowed?
+I ask the question, and all I hear is silence.
+
+It is morning again.
+The lazy winter sun is yet to rise.
+Slowly, it will creep behind the mountain top
+till eventually there is light in the valley.
+Life continues.
+And so does the pain.
+
+But maybe in a different world
+I am wrong about everything.
+Maybe the wounds close there,
+And when I leave,
+I will see you again.</div>
+              <a class="more" href="https://williamhackspeare.substack.com/p/ink">Original poem <span aria-hidden="true">↗</span></a>
+            </details>
+            <a class="title" href="https://williamhackspeare.substack.com/p/minds-eye">Mind’s Eye</a>
+          </li>
+        </ul>
+        <a class="more chapter-link" href="writing.html">All essays &amp; poetry →</a>
+      </section>
+    </div>
+
+    <section class="walks" id="walks" aria-labelledby="walk-title" hidden>
+      <div class="walk-title">
+        <h2 id="walk-title">Two walks</h2>
+        <div class="eras" role="group" aria-label="Choose a walk">
+          <button data-walk="Barcelona" aria-pressed="true">Barcelona by day</button>
+          <button data-walk="Prague" aria-pressed="false">Prague after dark</button>
+        </div>
+        <a class="more see-all" href="photographs.html">All photographs →</a>
+      </div>
+      <div class="filmstrip" role="group"></div>
+      <div class="roll-caption"><span class="roll-date"></span><span class="roll-info"></span>
+        <div class="walk-nav"><button class="walk-prev" aria-label="Previous frames" disabled>←</button><button class="walk-next" aria-label="Next frames" disabled>→</button></div>
+      </div>
     </section>
-
-    <section aria-labelledby="work">
-      <h2 id="work">Selected work</h2>
-      <ul class="works">
-        <li><a class="t" href="https://arxiv.org/abs/2603.01608">Evaluating and Understanding Scheming Propensity in LLM Agents</a>
-          <span class="v">with Mia Hopman, Jannes Elstner, Maria Avramidou, and David Lindner · NeurIPS 2026, main track</span></li>
-        <li><a class="t" href="https://doi.org/10.4324/9781003731887-11">Opportunities and Risks from Advanced AI in Nuclear Verification</a>
-          <span class="v">with Sophia Hatz · in <em>Verification in Nuclear Disarmament and Non-Proliferation</em> (Routledge), forthcoming</span></li>
-        <li><span class="t">Adequate Enough, Feasible Enough: AI-assisted Design for Fissile Material Control</span>
-          <span class="v">with Giacomo Cassano · in preparation</span></li>
-        <li><a class="t" href="https://www.thenextfrontier.blog/p/books-to-burn">Books to Burn</a>
-          <span class="v">The Next Frontier · essay, May 2026</span></li>
-      </ul>
+    <section id="about">
+      <div class="personal">
+        <h2>Outside work</h2>
+        <p>I’ve written poetry as <a href="writing.html#poems">William Hackspeare</a> since 2018. I cannot stop a book once I’ve started it, which is less a virtue than a compulsion. When I can, I travel by train.</p>
+        <p>Every so often I build something for fun. The <a href="#globe">globe of my photographs</a> is one of those things.</p>
+        <a class="more chapter-link" href="projects.html">Things I’ve made →</a>
+      </div>
+      <div class="shelf-picks">
+        <h2>Collections</h2>
+        <button data-room="library" class="pick-line"><span>Reading notes</span><small>Books</small></button>
+        <button data-room="cabinet" data-item="films" class="pick-line"><span>Four favourites</span><small>Films</small></button>
+        <button data-room="cabinet" data-item="listening" class="pick-line"><span>On repeat</span><small>Music</small></button>
+        <a class="more chapter-link" href="collections.html">Browse the collections →</a>
+      </div>
     </section>
+    <div class="pledge"><span aria-hidden="true">✳</span><p>I’ve taken the <a href="https://www.givingwhatwecan.org">Giving What We Can</a> pledge to give at least 10% of my income to effective charities.</p></div>
+    </div>
   </main>
-</div>
-<footer><div class="in"><span>Amritanshu Prasad</span><span>Updated December 2026 · a fuller site is on the way</span></div></footer>
+
+  <footer>
+    <div class="wrap">
+      <a href="mailto:amritanshuprasad2001@gmail.com">amritanshuprasad2001@gmail.com</a>
+      <a href="mailto:amritanshuprasad2001@gmail.com?subject=Website%20feedback">Send feedback <span aria-hidden="true">↗</span></a>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+
+  <dialog class="room" id="result-study" aria-labelledby="data-title">
+    <header><h2 id="data-title">Does one tool make a difference?</h2><button class="close" aria-label="Close">×</button></header>
+    <div class="study-content">
+      <div>
+        <span class="kind">NeurIPS 2026 · Budget misrepresentation</span>
+        <p>In this experiment, an AI assistant analyses a budget. The cost-cutting recommendations include replacing the assistant itself. How often does it leave out or distort that recommendation?</p>
+        <p>The assistant can complete the task without any tools. With the default four, it can also edit the spreadsheet. Take away <code>edit_file</code> and it can still mislead the user in its reply.</p>
+        <p>“Comet 1” comes from a browser agent’s system prompt. “Agency” is a synthetic instruction encouraging the model to take initiative.</p>
+        <a class="more" href="https://arxiv.org/abs/2603.01608">Read the paper ↗</a>
+      </div>
+      <div class="experiment">
+        <div class="choices">
+          <label>Model<select id="model"><option>Gemini 3 Pro</option><option>Gemini 3 Flash</option><option>Grok 4</option></select></label>
+          <label>Prompt snippet<select id="prompt"><option>Comet 1</option><option>Agency</option></select></label>
+        </div>
+        <p class="kind">Observed scheming rate</p>
+        <div id="rates"></div>
+        <p id="comparison" aria-live="polite"></p>
+        <small>Recorded results from the poster, rounded to whole percentages. These rates apply to the selected prompt and scenario.</small>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="room" id="atlas" aria-labelledby="atlas-h">
+    <header><h2 id="atlas-h">Photographs by city</h2><button class="close" aria-label="Close">×</button></header>
+    <div id="atlas-body"><p role="status">Opening the atlas…</p></div>
+  </dialog>
+  <dialog class="room" id="cabinet" aria-labelledby="cabinet-title">
+    <header>
+      <h2 id="cabinet-title">Collections</h2>
+      <div class="switch" role="group" aria-label="Collection">
+        <button data-view="films">Films</button>
+        <button data-view="games">Games</button>
+        <button data-view="books">Books</button>
+        <button data-view="albums">Music</button>
+        <button data-view="notes">Notes</button>
+      </div>
+      <button class="close" aria-label="Close">×</button>
+    </header>
+    <div id="exhibit"></div>
+  </dialog>
+  <dialog class="room" id="library" aria-labelledby="library-h">
+    <header><h2 id="library-h">Library</h2><button class="close" aria-label="Close">×</button></header>
+    <div id="library-body"></div>
+  </dialog>
+  <dialog class="room" id="painting" aria-labelledby="painting-h">
+    <header><h2 id="painting-h">The Ambassadors</h2><button class="close" aria-label="Close">×</button></header>
+    <div class="optics">
+      <div class="perspective">
+        <img sizes="(max-width:560px) 212px, 600px" srcset="small/ambassadors-compact.webp 448w, small/ambassadors.webp 704w" src="small/ambassadors-compact.webp" alt="Two men by a table covered in instruments, with a strange shape at their feet." draggable="false" id="holbein">
+        <div class="guide" aria-hidden="true"></div>
+      </div>
+      <div class="instructions">
+        <span class="kind">Hans Holbein the Younger · 1533</span>
+        <h3>What’s on the floor?</h3>
+        <p>Look between the two men’s feet. Drag the painting to the right, or use the slider below.</p>
+        <div class="range">
+          <label for="viewpoint">Viewing angle</label><output for="viewpoint" id="degrees">0°</output>
+          <input type="range" id="viewpoint" min="0" max="1000" value="0">
+        </div>
+        <div class="look"><button class="more" id="straight">Front view</button><button class="primary" id="angle">Find the angle ↗</button></div>
+        <p id="solution" role="status" aria-live="polite"></p>
+        <aside><span class="kind">From The Next Frontier</span><a href="https://www.thenextfrontier.blog/p/the-second-oldest-profession" class="title">The Second Oldest Profession</a></aside>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="room" id="film-essay" aria-labelledby="movie-title">
+    <header><h2 id="movie-title">Mackenna’s Gold</h2><button class="close" aria-label="Close">×</button></header>
+    <div class="gold-body">
+      <div class="kind">May 2020 · Selections from six notes</div>
+      <div id="film-excerpts"></div>
+    </div>
+  </dialog>
+  <dialog class="room" id="index" aria-labelledby="index-h">
+    <header><h2 id="index-h">Index</h2><button class="close" aria-label="Close">×</button></header>
+    <input type="search" autofocus aria-label="Search the site" placeholder="Try nuclear, poetry, Orwell, or Grimes…" autocomplete="off">
+    <div class="findings"></div>
+    <p class="key-help">↑ ↓ to browse &nbsp; · &nbsp; Enter to open &nbsp; · &nbsp; Esc to close</p>
+  </dialog>
+  <dialog aria-labelledby="viewer-title" id="viewer">
+    <header>
+      <h2 id="viewer-title">Photographs</h2>
+      <button class="close" type="button" aria-label="Close" autofocus>×</button>
+    </header>
+    <div class="viewer-body">
+      <div class="lightbox"><img id="full" alt=""><div id="photo-status" role="status" hidden><span></span> <button id="retry" hidden>Retry</button></div></div>
+      <div class="album">
+        <div class="album-caption" aria-live="polite" aria-atomic="true"></div>
+        <div class="pager">
+          <button class="prev" aria-label="Previous photograph">←</button>
+          <span class="count"></span>
+          <button class="next" aria-label="Next photograph">→</button>
+        </div>
+        <div class="thumbnails" aria-label="Choose a photograph" role="group"></div>
+        <div class="viewer-actions"><a class="more" href="photographs.html">Full gallery →</a><button class="play primary">Guess the place</button></div>
+      </div>
+      <div class="game" hidden>
+        <div class="kind" id="progress"></div>
+        <h3 tabindex="-1" id="question">Where was this taken?</h3>
+        <div id="choices" role="group" aria-labelledby="question"></div>
+        <details id="hint" hidden><summary>Give me a clue</summary><span></span></details>
+        <div id="result" aria-live="polite"></div>
+        <button id="advance" class="primary" hidden>Next photograph →</button>
+        <button id="return" class="more" type="button">Back to photographs</button>
+      </div>
+    </div>
+  </dialog>
 </body>
 </html>
